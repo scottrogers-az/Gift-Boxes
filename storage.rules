@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Cross-service rules: on first deploy the Firebase CLI asks to let Storage read
+// Firestore. Accept it, or staff uploads are denied.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function staffDoc() {
+      return /databases/(default)/documents/staff/$(request.auth.uid);
+    }
+
+    // Same check as firestore.rules: the role claim outlives removal, so the
+    // active staff doc is the source of truth.
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.role in ['owner', 'staff']
+        && firestore.exists(staffDoc())
+        && firestore.get(staffDoc()).data.status == 'active';
+    }
+
+    function can(scope) {
+      return isStaff()
+        && (firestore.get(staffDoc()).data.role == 'owner'
+          || firestore.get(staffDoc()).data.permissions.hasAny([scope, '*']));
+    }
+
+    function isImageUpload() {
+      return request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif)');
+    }
+
+    match /products/{path=**} {
+      allow read: if true;
+      allow create, update: if can('products') && isImageUpload();
+      allow delete: if can('products');
+    }
+
+    match /collections/{path=**} {
+      allow read: if true;
+      allow create, update: if can('products') && isImageUpload();
+      allow delete: if can('products');
+    }
+
+    match /theme/{path=**} {
+      allow read: if true;
+      allow create, update: if can('online_store') && isImageUpload();
+      allow delete: if can('online_store');
+    }
+
+    match /files/{path=**} {
+      allow read: if true;
+      allow create, update: if can('content') && isImageUpload();
+      allow delete: if can('content');
+    }
+
+    // AI images (Higgsfield), written by the server only.
+    match /ai/{path=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /email/{path=**} {
+      allow read: if true;
+      allow create, update: if can('marketing') && isImageUpload();
+      allow delete: if can('marketing');
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

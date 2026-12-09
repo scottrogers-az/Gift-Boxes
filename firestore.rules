@@ -1,0 +1,150 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function staffPath() {
+      return /databases/$(database)/documents/staff/$(request.auth.uid);
+    }
+
+    // The role claim outlives removal until the ID token expires, so the active
+    // staff doc is the source of truth. The claim check first spares customers the read.
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.role in ["owner", "staff"]
+        && exists(staffPath())
+        && get(staffPath()).data.status == "active";
+    }
+
+    function can(scope) {
+      return isStaff()
+        && (get(staffPath()).data.role == "owner"
+          || get(staffPath()).data.permissions.hasAny([scope, "*"]));
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Catalogue, content, orders and customers are read and written only on the server
+    // (Admin SDK); the client SDK never touches them.
+    match /products/{productId} {
+      allow read, write: if false;
+    }
+
+    match /collections/{collectionId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryAdjustments/{adjustmentId} {
+      allow read, write: if false;
+    }
+
+    // Visitors submit reviews through a server action; the storefront reads approved ones.
+    match /reviews/{reviewId} {
+      allow read: if resource.data.status == "approved" || can("marketing");
+      allow write: if can("marketing");
+    }
+
+    // Reviewer emails, kept apart from the publicly readable review.
+    match /reviewContacts/{reviewId} {
+      allow read, delete: if can("marketing");
+      allow create, update: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if false;
+    }
+
+    match /customers/{customerId} {
+      allow read, write: if false;
+    }
+
+    match /discounts/{discountId} {
+      allow read, write: if false;
+    }
+
+    match /discountUsages/{usageId} {
+      allow read, write: if false;
+    }
+
+    // Server-side snapshots of what each Stripe Checkout Session was created for.
+    match /checkouts/{checkoutId} {
+      allow read, write: if false;
+    }
+
+    match /counters/{counterId} {
+      allow read, write: if false;
+    }
+
+    // Anonymised copy of paid orders (first name + last initial, city, product) for the
+    // storefront sales-pop toast.
+    match /salesPopFeed/{entryId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Store settings are read and saved on the server (Admin SDK); only the marketing
+    // widgets are still read and written from the client.
+    match /settings/{docId} {
+      allow read: if docId in ["banner", "modals", "salesPop"];
+      allow write: if docId in ["banner", "modals", "salesPop"] && can("marketing");
+    }
+
+    match /pages/{pageId} {
+      allow read, write: if false;
+    }
+
+    match /menus/{handle} {
+      allow read, write: if false;
+    }
+
+    match /files/{fileId} {
+      allow read, write: if false;
+    }
+
+    // Theme settings and templates (plus the editor's draft) are read on the server and
+    // written by theme editor server actions (Admin SDK) only.
+    match /themes/{themeId}/{document=**} {
+      allow read, write: if false;
+    }
+
+    // Stripe restricted key, webhook signing secret and storefront password.
+    match /private/{docId} {
+      allow read, write: if false;
+    }
+
+    // Newsletter subscribers. Sign-ups go through subscribeAction (Admin SDK, rate-limited);
+    // staff with the marketing permission can read and manage the list.
+    match /subscribers/{subscriberId} {
+      allow create: if false;
+      allow read, update, delete: if can("marketing");
+    }
+
+    // Store ownership, staff and invites are managed only through the Admin SDK.
+    match /appConfig/{docId} {
+      allow read, write: if false;
+    }
+
+    match /staff/{uid} {
+      allow read, write: if false;
+    }
+
+    match /invites/{inviteId} {
+      allow read, write: if false;
+    }
+
+    // Written only by the Admin SDK (src/lib/events).
+    match /events/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,784 @@
+{
+  "store": {
+    "name": "Bottle Store",
+    "tagline": "Insulated bottles and cups for every day.",
+    "palette": {
+      "sage": "#9AA894",
+      "sand": "#D9CBB4",
+      "charcoal": "#3A3B3C",
+      "white": "#F4F2EE",
+      "terracotta": "#C06A4C",
+      "background": "#F5F3EF"
+    },
+    "socialImage": {
+      "file": "/sample/social/share.webp",
+      "alt": "Bottle Store insulated bottles and cups arranged on a stone surface",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "collections": [
+    {
+      "handle": "bottles",
+      "title": "Bottles",
+      "description": "Double-wall insulated bottles that keep drinks cold for hours, sized for the desk, the gym and the trail.",
+      "image": {
+        "file": "/sample/collections/bottles.webp",
+        "alt": "A group of insulated bottles in sage, sand and charcoal",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "handle": "cups-tumblers",
+      "title": "Cups & Tumblers",
+      "description": "Leak-resistant coffee cups and straw tumblers for the commute, the office and everything in between.",
+      "image": {
+        "file": "/sample/collections/cups-tumblers.webp",
+        "alt": "An insulated coffee cup and a straw tumbler side by side",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "products": [
+    {
+      "handle": "everyday-bottle",
+      "title": "Everyday Bottle",
+      "descriptionHtml": "<p>A slim, double-wall stainless steel bottle that keeps water cold for up to 24 hours. The screw cap seals tight and the narrow body fits most cup holders and bag pockets.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Water Bottle",
+      "tags": [
+        "insulated",
+        "stainless-steel",
+        "everyday",
+        "bestseller"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "500ml",
+            "750ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Sage",
+            "Sand",
+            "Charcoal"
+          ]
+        }
+      ],
+      "priceCents": {
+        "500ml": 3900,
+        "750ml": 4500
+      },
+      "images": [
+        {
+          "file": "/sample/products/everyday-bottle-sage.webp",
+          "alt": "Everyday Bottle in sage",
+          "color": "Sage",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/everyday-bottle-sand.webp",
+          "alt": "Everyday Bottle in sand",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/everyday-bottle-charcoal.webp",
+          "alt": "Everyday Bottle in charcoal",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/everyday-bottle-detail.webp",
+          "alt": "Close-up of the Everyday Bottle screw cap",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "trail-bottle",
+      "title": "Trail Bottle 1L",
+      "descriptionHtml": "<p>A one-litre insulated bottle with a wide mouth for ice and an integrated carry loop. Built with a powder-coated finish that stands up to packs, rocks and car boots.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Water Bottle",
+      "tags": [
+        "insulated",
+        "outdoors",
+        "wide-mouth",
+        "1-litre"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "1L"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Charcoal",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "1L": 5200
+      },
+      "compareAtPriceCents": {
+        "1L": 5900
+      },
+      "images": [
+        {
+          "file": "/sample/products/trail-bottle-charcoal.webp",
+          "alt": "Trail Bottle 1L in charcoal with carry loop",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/trail-bottle-terracotta.webp",
+          "alt": "Trail Bottle 1L in terracotta with carry loop",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ],
+      "stock": {
+        "Terracotta": 0
+      }
+    },
+    {
+      "handle": "sport-bottle",
+      "title": "Sport Flip Bottle",
+      "descriptionHtml": "<p>An insulated bottle with a one-hand flip spout for quick sips between sets. The lid locks closed and comes apart for easy cleaning.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Water Bottle",
+      "tags": [
+        "insulated",
+        "gym",
+        "flip-lid"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "750ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "White",
+            "Charcoal"
+          ]
+        }
+      ],
+      "priceCents": {
+        "750ml": 4200
+      },
+      "compareAtPriceCents": {
+        "750ml": 4200
+      },
+      "images": [
+        {
+          "file": "/sample/products/sport-bottle-white.webp",
+          "alt": "Sport Flip Bottle in white",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/sport-bottle-charcoal.webp",
+          "alt": "Sport Flip Bottle in charcoal",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "kids-sipper",
+      "title": "Kids Sipper",
+      "descriptionHtml": "<p>A small insulated bottle sized for lunch boxes and little hands. The soft silicone spout folds down under a hinged cover to keep it clean.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Kids Bottle",
+      "tags": [
+        "insulated",
+        "kids",
+        "school"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "350ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Sand",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "350ml": 2900
+      },
+      "images": [
+        {
+          "file": "/sample/products/kids-sipper-sand.webp",
+          "alt": "Kids Sipper bottle in sand",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/kids-sipper-terracotta.webp",
+          "alt": "Kids Sipper bottle in terracotta",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "wide-mouth-bottle",
+      "title": "Wide-Mouth Bottle",
+      "descriptionHtml": "<p>Our big-day bottle. A 950ml wide mouth takes ice cubes and a scrub brush with ease, and the flip straw lid lets you sip on the move without unscrewing anything. Double-wall insulated to keep water cold for 24 hours.</p><ul><li>950ml, wide mouth for ice</li><li>Flip straw lid with carry loop</li><li>Cold 24 hours, hot 12 hours</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Water Bottle",
+      "tags": [
+        "insulated",
+        "stainless-steel",
+        "straw-lid",
+        "outdoors",
+        "new"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "950ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Sage",
+            "Charcoal",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "950ml": 5200
+      },
+      "stock": {
+        "Charcoal": 4
+      },
+      "images": [
+        {
+          "file": "/sample/products/wide-mouth-bottle-sage.webp",
+          "alt": "Wide-Mouth Bottle in sage with flip straw lid",
+          "color": "Sage",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/wide-mouth-bottle-charcoal.webp",
+          "alt": "Wide-Mouth Bottle in charcoal with flip straw lid",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/wide-mouth-bottle-terracotta.webp",
+          "alt": "Wide-Mouth Bottle in terracotta with flip straw lid",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "mini-bottle",
+      "title": "Mini Bottle",
+      "descriptionHtml": "<p>Small enough for a jacket pocket or a clutch, big enough for a proper drink. The 350ml Mini Bottle is double-wall insulated with a leak-proof stainless steel cap.</p><ul><li>350ml, pocket sized</li><li>Leak-proof screw cap</li><li>Cold 24 hours, hot 12 hours</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Water Bottle",
+      "tags": [
+        "insulated",
+        "stainless-steel",
+        "compact",
+        "everyday",
+        "sale"
+      ],
+      "collections": [
+        "bottles"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "350ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "White",
+            "Sand"
+          ]
+        }
+      ],
+      "priceCents": {
+        "350ml": 2900
+      },
+      "compareAtPriceCents": {
+        "350ml": 3500
+      },
+      "images": [
+        {
+          "file": "/sample/products/mini-bottle-white.webp",
+          "alt": "Mini Bottle in white",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/mini-bottle-sand.webp",
+          "alt": "Mini Bottle in sand",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "city-tumbler",
+      "title": "City Tumbler",
+      "descriptionHtml": "<p>A tapered insulated tumbler with a press-fit lid and a reusable straw. Keeps iced drinks cold through the afternoon and fits standard cup holders.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Tumbler",
+      "tags": [
+        "insulated",
+        "tumbler",
+        "straw",
+        "iced-drinks"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "600ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "White",
+            "Sage",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "600ml": 3600
+      },
+      "images": [
+        {
+          "file": "/sample/products/city-tumbler-white.webp",
+          "alt": "City Tumbler in white with straw",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/city-tumbler-sage.webp",
+          "alt": "City Tumbler in sage with straw",
+          "color": "Sage",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/city-tumbler-terracotta.webp",
+          "alt": "City Tumbler in terracotta with straw",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ],
+      "stock": {
+        "Sage": 3
+      }
+    },
+    {
+      "handle": "commuter-cup",
+      "title": "Commuter Coffee Cup",
+      "descriptionHtml": "<p>A reusable insulated coffee cup with a leak-resistant sliding lid. Sized to fit under most café machines and keeps coffee hot for the whole commute.</p>",
+      "vendor": "Bottle Store",
+      "productType": "Coffee Cup",
+      "tags": [
+        "insulated",
+        "coffee",
+        "reusable-cup"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "350ml",
+            "475ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Charcoal",
+            "Sand",
+            "White"
+          ]
+        }
+      ],
+      "priceCents": {
+        "350ml": 3200,
+        "475ml": 3600
+      },
+      "images": [
+        {
+          "file": "/sample/products/commuter-cup-charcoal.webp",
+          "alt": "Commuter Coffee Cup in charcoal",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/commuter-cup-sand.webp",
+          "alt": "Commuter Coffee Cup in sand",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/commuter-cup-white.webp",
+          "alt": "Commuter Coffee Cup in white",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/commuter-cup-detail.webp",
+          "alt": "Close-up of the Commuter Coffee Cup sliding lid",
+          "width": 896,
+          "height": 1120
+        }
+      ],
+      "stock": {
+        "350ml/White": 0
+      }
+    },
+    {
+      "handle": "espresso-cup",
+      "title": "Espresso Cup",
+      "descriptionHtml": "<p>A double-wall 180ml cup that keeps a short black or a flat white hot to the last sip, and stays cool to hold. Stackable, with a brushed steel rim that feels good on the lip.</p><ul><li>180ml, stackable</li><li>Double-wall insulated, cool to hold</li><li>Dishwasher safe</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Coffee Cup",
+      "tags": [
+        "insulated",
+        "coffee",
+        "home",
+        "new"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "180ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Charcoal",
+            "White",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "180ml": 2400
+      },
+      "images": [
+        {
+          "file": "/sample/products/espresso-cup-charcoal.webp",
+          "alt": "Espresso Cup in charcoal",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/espresso-cup-white.webp",
+          "alt": "Espresso Cup in white",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/espresso-cup-terracotta.webp",
+          "alt": "Espresso Cup in terracotta",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "camp-mug",
+      "title": "Camp Mug",
+      "descriptionHtml": "<p>The mug for the first coffee outside. 350ml, double-wall stainless steel with a sturdy handle, so it keeps your brew warm on a cold morning and survives a tumble off the tailgate.</p><ul><li>350ml with a full-grip handle</li><li>Double-wall insulated</li><li>Tough powder-coat finish</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Mug",
+      "tags": [
+        "insulated",
+        "coffee",
+        "outdoors",
+        "camping"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "350ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Sand",
+            "Sage"
+          ]
+        }
+      ],
+      "priceCents": {
+        "350ml": 3400
+      },
+      "stock": {
+        "Sage": 0
+      },
+      "images": [
+        {
+          "file": "/sample/products/camp-mug-sand.webp",
+          "alt": "Camp Mug in sand",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/camp-mug-sage.webp",
+          "alt": "Camp Mug in sage",
+          "color": "Sage",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "wine-tumbler",
+      "title": "Stemless Wine Tumbler",
+      "descriptionHtml": "<p>For a glass of something cold on the deck, at the beach or in the park. The 300ml egg-shaped tumbler keeps wine chilled for hours and comes with a clear press-on lid to keep the bugs out.</p><ul><li>300ml with a clear sip lid</li><li>Keeps drinks cold for hours</li><li>Shatterproof stainless steel</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Tumbler",
+      "tags": [
+        "insulated",
+        "outdoors",
+        "entertaining",
+        "gift",
+        "sale"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "300ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "White",
+            "Charcoal"
+          ]
+        }
+      ],
+      "priceCents": {
+        "300ml": 3200
+      },
+      "compareAtPriceCents": {
+        "300ml": 3800
+      },
+      "images": [
+        {
+          "file": "/sample/products/wine-tumbler-white.webp",
+          "alt": "Stemless Wine Tumbler in white with clear lid",
+          "color": "White",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/wine-tumbler-charcoal.webp",
+          "alt": "Stemless Wine Tumbler in charcoal with clear lid",
+          "color": "Charcoal",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    },
+    {
+      "handle": "big-sip-tumbler",
+      "title": "Big Sip Tumbler",
+      "descriptionHtml": "<p>900ml of ice water that lasts the whole workday. The tapered base fits most car cup holders, the handle makes it easy to carry, and the reusable straw means no lid to fiddle with.</p><ul><li>900ml, fits most cup holders</li><li>Handle, press-on lid and reusable straw</li><li>Ice for up to 24 hours</li></ul>",
+      "vendor": "Bottle Store",
+      "productType": "Tumbler",
+      "tags": [
+        "insulated",
+        "straw-lid",
+        "commute",
+        "bestseller"
+      ],
+      "collections": [
+        "cups-tumblers"
+      ],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "900ml"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Sage",
+            "Sand",
+            "Terracotta"
+          ]
+        }
+      ],
+      "priceCents": {
+        "900ml": 4900
+      },
+      "stock": {
+        "Terracotta": 2
+      },
+      "images": [
+        {
+          "file": "/sample/products/big-sip-tumbler-sage.webp",
+          "alt": "Big Sip Tumbler in sage with straw",
+          "color": "Sage",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/big-sip-tumbler-sand.webp",
+          "alt": "Big Sip Tumbler in sand with straw",
+          "color": "Sand",
+          "width": 896,
+          "height": 1120
+        },
+        {
+          "file": "/sample/products/big-sip-tumbler-terracotta.webp",
+          "alt": "Big Sip Tumbler in terracotta with straw",
+          "color": "Terracotta",
+          "width": 896,
+          "height": 1120
+        }
+      ]
+    }
+  ],
+  "lifestyle": [
+    {
+      "file": "/sample/lifestyle/hero-kitchen.webp",
+      "alt": "Insulated bottles on a sunlit kitchen bench beside fresh fruit",
+      "suggestedUse": "hero",
+      "width": 2000,
+      "height": 1131
+    },
+    {
+      "file": "/sample/lifestyle/hero-outdoors.webp",
+      "alt": "A hiker resting on a ridge holding an insulated bottle",
+      "suggestedUse": "hero",
+      "width": 2000,
+      "height": 1131
+    },
+    {
+      "file": "/sample/lifestyle/desk.webp",
+      "alt": "An insulated bottle on a tidy desk next to a laptop",
+      "suggestedUse": "image-with-text",
+      "width": 896,
+      "height": 1120
+    },
+    {
+      "file": "/sample/lifestyle/gym.webp",
+      "alt": "A hand gripping a sport bottle after a workout",
+      "suggestedUse": "image-with-text",
+      "width": 896,
+      "height": 1120
+    },
+    {
+      "file": "/sample/lifestyle/coffee-commute.webp",
+      "alt": "Hands holding an insulated coffee cup on a city morning",
+      "suggestedUse": "banner",
+      "width": 896,
+      "height": 1120
+    },
+    {
+      "file": "/sample/lifestyle/picnic.webp",
+      "alt": "Bottles and a tumbler on a linen picnic blanket in the shade",
+      "suggestedUse": "newsletter",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}
